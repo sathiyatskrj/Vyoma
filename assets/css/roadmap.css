@@ -1,0 +1,288 @@
+/* ==========================================================================
+   PERIAPSIS LABS - 16-WEEK MSC ROADMAP & STARTUP GTM CSS
+   ========================================================================== */
+
+/* Roadmap Course Stack Timeline */
+.roadmap-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.course-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  transition: all var(--transition-med);
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-glass-bright);
+  box-shadow: 0 10px 30px rgba(0, 240, 255, 0.15);
+}
+
+.course-card.current {
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.course-card.current::before {
+  content: 'ACTIVE COURSE';
+  position: absolute;
+  top: 0.8rem;
+  right: -2rem;
+  background: var(--cyan-primary);
+  color: #050811;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.2rem 2.5rem;
+  transform: rotate(45deg);
+}
+
+.course-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.course-weeks-badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--cyan-primary);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.course-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 0.2rem;
+}
+
+.course-institution {
+  font-size: 0.8rem;
+  color: var(--gold-accent);
+}
+
+.course-topics-list {
+  list-style: none;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.course-topics-list li {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.course-topics-list li::before {
+  content: '▸';
+  color: var(--cyan-primary);
+}
+
+.course-startup-mapping {
+  background: rgba(15, 23, 42, 0.6);
+  border-left: 3px solid var(--purple-accent);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.75rem;
+  color: #e2e8f0;
+  margin-top: 0.75rem;
+}
+
+.course-startup-mapping strong {
+  color: var(--purple-accent);
+}
+
+/* Daily Routine Timetable Box */
+.routine-box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.routine-slot {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  border-top: 3px solid var(--cyan-primary);
+}
+
+.routine-time {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-primary);
+  margin-bottom: 0.3rem;
+}
+
+.routine-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.routine-desc {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-top: 0.25rem;
+}
+
+/* Pioneer Thesis Project 5-Stage Runner */
+.pioneer-stage-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
+
+.pioneer-stage-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1.25rem;
+  transition: all var(--transition-fast);
+}
+
+.pioneer-stage-item:hover {
+  border-color: var(--cyan-primary);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.pioneer-stage-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stage-num-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--cyan-primary);
+  border: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+.stage-text h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.stage-text p {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+/* Startup Kit Pricing Cards */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.pricing-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: all var(--transition-med);
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan-primary);
+  box-shadow: 0 12px 35px rgba(0, 240, 255, 0.15);
+}
+
+.pricing-card.featured {
+  border-color: var(--gold-accent);
+  box-shadow: 0 0 25px var(--gold-glow);
+}
+
+.pricing-tier-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.pricing-tier-price {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--cyan-primary);
+  margin: 0.75rem 0;
+}
+
+.pricing-features-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-bottom: 1.25rem;
+}
+
+.pricing-features-list li::before {
+  content: '✓ ';
+  color: var(--emerald-success);
+  font-weight: 800;
+}
+
+/* Grant Navigation Cards */
+.grant-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.grant-card {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.grant-amount-tag {
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--emerald-success);
+  margin: 0.3rem 0 0.6rem 0;
+}
+
+.grant-desc {
+  font-size: 0.8rem;
+  color: #94a3b8;
+  line-height: 1.4;
+}

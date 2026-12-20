@@ -1,0 +1,168 @@
+/* ==========================================================================
+   PERIAPSIS LABS - 3D VISUALIZER & CHART CSS
+   Aesthetic: Space HUD, Telemetry Overlay, 3D Canvas
+   ========================================================================== */
+
+.visualizer-viewport-card {
+  position: relative;
+  background: #02040a;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+.visualizer-canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.visualizer-canvas-container:active {
+  cursor: grabbing;
+}
+
+/* HUD Overlay on 3D Viewport */
+.hud-overlay-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.hud-panel {
+  background: rgba(10, 16, 31, 0.8);
+  backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.6rem 0.9rem;
+  pointer-events: auto;
+}
+
+.hud-telemetry-title {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #94a3b8;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hud-telemetry-readout {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--cyan-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hud-overlay-bottom {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.viewport-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(10, 16, 31, 0.85);
+  backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.75rem;
+  pointer-events: auto;
+}
+
+.btn-hud-icon {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-family: var(--font-main);
+  transition: all var(--transition-fast);
+}
+
+.btn-hud-icon:hover {
+  background: rgba(0, 240, 255, 0.15);
+  color: var(--cyan-primary);
+}
+
+.btn-hud-icon.active {
+  background: rgba(0, 240, 255, 0.25);
+  color: var(--cyan-primary);
+  border: 1px solid var(--border-glass-bright);
+}
+
+/* Time Scrubber */
+.time-scrubber-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(10, 16, 31, 0.85);
+  backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.85rem;
+  pointer-events: auto;
+}
+
+.time-scrubber-slider {
+  width: 140px;
+  accent-color: var(--cyan-primary);
+}
+
+.time-speed-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-primary);
+  min-width: 40px;
+}
+
+/* Chart Canvas Containers */
+.chart-container-card {
+  background: rgba(10, 16, 31, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 1rem;
+  position: relative;
+  height: 280px;
+}
+
+.chart-container-card canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* 2D Porkchop Plot Heatmap Canvas */
+.porkchop-canvas {
+  width: 100%;
+  height: 260px;
+  border-radius: var(--radius-sm);
+  background: #000;
+}

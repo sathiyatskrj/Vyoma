@@ -1,0 +1,42 @@
+# Cloned third-party reference repositories (1.48 GB)
+references/
+
+# Extracted NASA GMAT desktop binaries & runtime folders
+bin/
+plugins/
+api/
+extras/
+matlab/
+output/
+samples/
+userfunctions/
+userincludes/
+utilities/
+License.txt
+README.txt
+README_OpenFramesInterface.txt
+
+# Keep only VYOMA's own docs (skip GMAT PDFs/HTML help)
+docs/*
+!docs/pioneer_thesis_spec.md
+
+# Keep only VYOMA's data & lightweight GMAT web textures + star catalogs (~6 MB)
+data/*
+!data/reference-data.md
+!data/graphics/
+data/graphics/*
+!data/graphics/texture/
+data/graphics/texture/*
+!data/graphics/texture/*.jpg
+!data/graphics/stars/
+data/graphics/stars/*
+!data/graphics/stars/inp_StarsHYGv3.txt
+!data/graphics/stars/inp_Constellation.txt
+
+# Temporary / build artifacts
+node_modules/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db

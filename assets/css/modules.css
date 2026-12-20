@@ -1,0 +1,351 @@
+/* ==========================================================================
+   PERIAPSIS LABS - MODULES WORKSPACE STYLING (MODULES A - F)
+   ========================================================================== */
+
+/* Mission Design / Transfer Comparison Table */
+.transfer-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.transfer-table th {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  background: rgba(15, 23, 42, 0.8);
+  color: #94a3b8;
+  font-weight: 600;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.transfer-table td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  color: #e2e8f0;
+}
+
+.transfer-table tr:hover td {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+/* Maneuver Delta-V Breakdown Badges */
+.dv-badge-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dv-badge-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+  padding: 0.5rem 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+.dv-badge-name {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dv-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dv-badge-val {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cyan-primary);
+}
+
+/* Conjunction Risk Gauge & Alert Box */
+.conjunction-alert-card {
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  border: 1px solid;
+}
+
+.conjunction-alert-card.high-risk {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(244, 63, 94, 0.4);
+  color: #fca5a5;
+}
+
+.conjunction-alert-card.safe-risk {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: #6ee7b7;
+}
+
+.conjunction-alert-card.moderate-risk {
+  background: rgba(255, 183, 3, 0.12);
+  border-color: rgba(255, 183, 3, 0.4);
+  color: #fde047;
+}
+
+.alert-icon-box {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.alert-content-box h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+.alert-content-box p {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+/* FCC Deorbit Compliance Status Banner */
+.compliance-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  margin-top: 1rem;
+  border: 1px solid;
+}
+
+.compliance-status-banner.pass {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 78, 59, 0.3));
+  border-color: var(--emerald-success);
+}
+
+.compliance-status-banner.fail {
+  background: linear-gradient(135deg, rgba(244, 63, 94, 0.15), rgba(136, 19, 55, 0.3));
+  border-color: var(--rose-danger);
+}
+
+.compliance-headline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.compliance-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.compliance-status-banner.pass .compliance-icon {
+  background: var(--emerald-success);
+  color: #050811;
+  box-shadow: 0 0 12px var(--emerald-glow);
+}
+
+.compliance-status-banner.fail .compliance-icon {
+  background: var(--rose-danger);
+  color: #fff;
+  box-shadow: 0 0 12px var(--rose-glow);
+}
+
+.compliance-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.compliance-desc {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+/* Low-Thrust Convergence Table */
+.convergence-table {
+  width: 100%;
+  font-size: 0.75rem;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+.convergence-table th, .convergence-table td {
+  padding: 0.4rem 0.6rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+}
+
+.convergence-table th {
+  background: rgba(15, 23, 42, 0.6);
+  color: #94a3b8;
+}
+
+/* Digital Twin Telemetry Monitor Grid */
+.telemetry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+}
+
+.telemetry-item {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.telemetry-item-label {
+  font-size: 0.7rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.25rem;
+}
+
+.telemetry-item-value {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cyan-primary);
+}
+
+.telemetry-item-sub {
+  font-size: 0.7rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   GRAND UNIFIED FLIGHT SIMULATOR STYLING
+   ========================================================================== */
+.flight-phase-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.phase-step-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: left;
+}
+
+.phase-step-btn:hover {
+  background: rgba(30, 45, 85, 0.7);
+  border-color: var(--border-glass-bright);
+}
+
+.phase-step-btn.active {
+  background: linear-gradient(135deg, rgba(0, 240, 255, 0.15), rgba(157, 78, 221, 0.2));
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.phase-step-btn.completed {
+  border-color: rgba(16, 185, 129, 0.4);
+}
+
+.phase-step-btn.completed .phase-step-num {
+  background: var(--emerald-success);
+  color: #050811;
+  box-shadow: 0 0 10px var(--emerald-glow);
+}
+
+.phase-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: all var(--transition-fast);
+}
+
+.phase-step-btn.active .phase-step-num {
+  background: var(--cyan-primary);
+  color: #050811;
+  border-color: var(--cyan-primary);
+  box-shadow: 0 0 12px var(--cyan-glow);
+}
+
+.phase-step-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.phase-step-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.phase-step-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 0.1rem;
+}
+
+/* Mission Flight Event Terminal */
+.flight-event-terminal {
+  background: #02040a;
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  max-height: 160px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.event-log-entry {
+  color: #e2e8f0;
+  animation: fadeIn 0.3s ease;
+}
+
+.event-log-time {
+  color: var(--cyan-primary);
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

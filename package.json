@@ -1,0 +1,27 @@
+{
+  "name": "vyoma-astrodynamics",
+  "version": "1.0.0",
+  "description": "VYOMA ASTRODYNAMICS (व्योम) — Vectorized Yield-Optimization & Mission Astrodynamics. Enterprise Autonomous Trajectory Intelligence, Chance-Constrained Optimization & SSA Suite",
+  "main": "assets/js/app.js",
+  "scripts": {
+    "test": "node test/verify_math.js",
+    "start": "npx serve -l 3000 ."
+  },
+  "keywords": [
+    "vyoma",
+    "astrodynamics",
+    "isro",
+    "orbital-mechanics",
+    "convex-optimization",
+    "scvx",
+    "chance-constrained",
+    "space-situational-awareness",
+    "cubesat",
+    "cislunar",
+    "crtbp"
+  ],
+  "author": "Praveen (VYOMA Astrodynamics)",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}

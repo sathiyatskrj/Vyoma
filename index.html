@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYOMA ASTRODYNAMICS (व्योम) — Vectorized Yield-Optimization & Mission Astrodynamics</title>
+  <meta name="description" content="Enterprise Astrodynamics & Space Intelligence Suite: Vectorized Yield-Optimization & Mission Astrodynamics (V.Y.O.M.A.), Chance-Constrained Conjunction Avoidance, Cislunar CRTBP & SCvx Low-Thrust Spirals">
+  
+  <!-- Google Fonts: Outfit, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/visualizer.css">
+  <link rel="stylesheet" href="assets/css/modules.css">
+  <link rel="stylesheet" href="assets/css/roadmap.css">
+
+  <!-- External CDNs: Three.js & Chart.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       APP HEADER & NAVIGATION BAR
+       ========================================================================== -->
+  <header class="app-header">
+    <div class="brand-wrapper" onclick="document.querySelector('[data-tab=\'tab-module-a\']').click()">
+      <div class="brand-logo-icon">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="white" stroke-width="2"/>
+          <path d="M12 3 C16.97 3 21 7.03 21 12 C21 16.97 16.97 21 12 21 C7.03 21 3 16.97 3 12" fill="none" stroke="#00f0ff" stroke-width="2.5" stroke-dasharray="8 4"/>
+          <circle cx="12" cy="12" r="3.5" fill="#00f0ff"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>VYOMA ASTRODYNAMICS <span style="font-size: 0.78rem; font-weight: 700; color: #00f0ff; background: rgba(0,240,255,0.12); border: 1px solid rgba(0,240,255,0.35); padding: 1px 6px; border-radius: 999px; margin-left: 4px;">v2.0</span> <span style="font-size: 0.85rem; font-weight: 500; color: #ffb703; letter-spacing: 1px;">(व्योम)</span></h1>
+        <div class="brand-tagline"><strong>Multi-Engine Suite</strong> — NASA GMAT • CARA • SGP4 • Orekit • Basilisk • OpenSCvx • pykep • poliastro</div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs (With Full Accessibility ARIA Attributes) -->
+    <nav class="nav-tabs-container" role="tablist" aria-label="VYOMA Astrodynamics Modules">
+      <button class="nav-tab-btn active" data-tab="tab-module-a" role="tab" aria-selected="true" aria-controls="tab-module-a" id="tab-btn-a">
+        <span>Module A</span>
+        <span class="badge-pill">Mission Design</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-module-b" role="tab" aria-selected="false" aria-controls="tab-module-b" id="tab-btn-b">
+        <span>Module B</span>
+        <span class="badge-pill" style="background: rgba(255, 183, 3, 0.25); color: #ffb703;">Uncertainty (Flagship)</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-module-c" role="tab" aria-selected="false" aria-controls="tab-module-c" id="tab-btn-c">
+        <span>Module C</span>
+        <span class="badge-pill">Cislunar CRTBP</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-module-d" role="tab" aria-selected="false" aria-controls="tab-module-d" id="tab-btn-d">
+        <span>Module D</span>
+        <span class="badge-pill">FCC & IS4OM Deorbit</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-module-e" role="tab" aria-selected="false" aria-controls="tab-module-e" id="tab-btn-e">
+        <span>Module E</span>
+        <span class="badge-pill">Low-Thrust SCvx</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-module-f" role="tab" aria-selected="false" aria-controls="tab-module-f" id="tab-btn-f">
+        <span>Module F</span>
+        <span class="badge-pill">Digital Twin</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-module-g" role="tab" aria-selected="false" aria-controls="tab-module-g" id="tab-btn-g" style="border-color: rgba(255, 183, 3, 0.35); background: rgba(255, 183, 3, 0.06);">
+        <span>🪐 Solar System & GMAT</span>
+        <span class="badge-pill" style="background: rgba(255, 183, 3, 0.22); color: #ffb703;">10 REPOS + GMAT</span>
+      </button>
+      <button class="nav-tab-btn" data-tab="tab-flight-sim" role="tab" aria-selected="false" aria-controls="tab-flight-sim" id="tab-btn-sim" style="border-color: rgba(0, 240, 255, 0.4); background: rgba(0, 240, 255, 0.08);">
+        <span>🚀 Grand Flight Simulator</span>
+        <span class="badge-pill" style="background: linear-gradient(135deg, #00f0ff, #9d4edd); color: #fff; font-weight: 700;">ALL MODULES 3D</span>
+      </button>
+    </nav>
+
+    <!-- Header Actions -->
+    <div class="header-actions">
+      <div class="btn-telemetry-badge">
+        <div class="telemetry-pulse"></div>
+        <span>CORE PROPAGATOR: ONLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APP WORKSPACE PANELS
+       ========================================================================== -->
+  <main class="main-app-container">
+
+    <!-- ======================================================================
+         MODULE A: MISSION DESIGN & DELTA-V BUDGETING
+         ====================================================================== -->
+    <section id="tab-module-a" class="view-panel active">
+      <div class="module-workspace-grid">
+        
+        <!-- Controls & Parameters -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge">MODULE A</span>
+              <div>
+                <h2 class="card-title">Mission Design & Delta-V</h2>
+                <div class="card-subtitle">Two-Body + J2, Hohmann, Lambert & Porkchop</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Mission Preset</label>
+            <select id="modA-preset-orbit" class="form-select">
+              <option value="LEO_TO_GEO">LEO (400 km) to GEO (35,786 km)</option>
+              <option value="LEO_TO_SSO">LEO (300 km) to SSO (550 km, Δi=45°)</option>
+              <option value="ISS_TO_HUBBLE">ISS (408 km) to Hubble (540 km, Δi=23°)</option>
+            </select>
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="form-group">
+              <label class="form-label">Initial Altitude <span class="unit-badge">km</span></label>
+              <input type="number" id="modA-r1-alt" class="form-input" value="400" step="10">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Altitude <span class="unit-badge">km</span></label>
+              <input type="number" id="modA-r2-alt" class="form-input" value="35786" step="50">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Plane Change (Δi) <span class="unit-badge">deg</span></label>
+            <input type="number" id="modA-plane-change" class="form-input" value="28.5" step="0.5">
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+            <button id="modA-btn-compute" class="btn-primary" style="flex: 1;">
+              <span>⚡ Calculate Trajectory & Burns</span>
+            </button>
+            <button id="modA-btn-animate-transfer" class="btn-secondary" style="flex: 1; border-color: var(--cyan-primary); color: #00f0ff;">
+              <span>▶ Play Flight Transfer</span>
+            </button>
+          </div>
+
+          <!-- Delta-V & TOF Readouts -->
+          <div class="metric-grid-2" style="margin-top: 1rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Total Delta-V</div>
+              <div id="modA-metric-dv-total" class="metric-box-val highlight-cyan">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Time of Flight (TOF)</div>
+              <div id="modA-metric-tof" class="metric-box-val highlight-gold">--</div>
+            </div>
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="metric-box">
+              <div class="metric-box-label">Burn 1 (Perigee ΔV1)</div>
+              <div id="modA-metric-dv1" class="metric-box-val">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Burn 2 (Apogee ΔV2)</div>
+              <div id="modA-metric-dv2" class="metric-box-val">--</div>
+            </div>
+          </div>
+
+          <!-- Delta-V Breakdown Chart -->
+          <div class="chart-container-card" style="height: 180px; margin-top: 1rem;">
+            <canvas id="modA-chart-dv"></canvas>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+            <button id="modA-btn-export" class="btn-secondary" style="flex: 1;">
+              <span>📄 Export Report</span>
+            </button>
+            <button id="modA-btn-export-gmat" class="btn-secondary" style="flex: 1; border-color: rgba(255,183,3,0.45); color: #ffb703;">
+              <span>🛰️ Export GMAT .script</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Visualization Viewport & Porkchop -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="visualizer-viewport-card">
+            <!-- HUD Overlays -->
+            <div class="hud-overlay-top">
+              <div class="hud-panel">
+                <div class="hud-telemetry-title">Module A: Realistic Orbital Frame View & Maneuver Telemetry</div>
+                <div class="hud-telemetry-readout">
+                  <span id="modA-hud-phase">FLIGHT PHASE: INITIAL PARKING ORBIT (LEO)</span>
+                  <span id="modA-hud-telemetry">VELOCITY: 7.784 km/s | ALTITUDE: 400.0 km | ENERGY: -29.84 km²/s²</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-overlay-bottom">
+              <div class="viewport-controls-bar">
+                <button id="btn-hud-play-pause" class="btn-hud-icon">⏸ Pause</button>
+                <button id="btn-hud-focus-leo" class="btn-hud-icon">Focus LEO</button>
+                <button id="btn-hud-focus-geo" class="btn-hud-icon">Focus GEO</button>
+                <button id="btn-hud-reset-cam" class="btn-hud-icon">Reset View</button>
+              </div>
+
+              <div class="time-scrubber-panel">
+                <span class="hud-telemetry-title" style="margin: 0;">Transfer Timeline:</span>
+                <input type="range" id="modA-transfer-scrubber" class="time-scrubber-slider" min="0" max="100" step="1" value="0">
+                <span id="modA-transfer-time-label" class="time-speed-label">0%</span>
+              </div>
+            </div>
+
+            <!-- 3D Canvas -->
+            <div id="modA-canvas-container" class="visualizer-canvas-container"></div>
+          </div>
+
+          <!-- Porkchop Plot Card -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Launch Window Search (Porkchop Contour)</div>
+              <span class="module-badge">LAMBERT UNIVERSAL VARIABLE</span>
+            </div>
+            <canvas id="modA-canvas-porkchop" class="porkchop-canvas" width="700" height="180"></canvas>
+          </div>
+
+          <!-- Ephemeris & GMAT CSV Verification Tool -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Ephemeris & External Trajectory Diff Tool</div>
+              <span class="module-badge">GMAT / OEM / CSV VERIFIER</span>
+            </div>
+            <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.5rem;">
+              Upload external NASA GMAT, STK, or CCSDS OEM trajectory state CSV (columns: <code>Time, X, Y, Z, Vx, Vy, Vz</code>) to compute exact numerical residuals against VYOMA ASTRODYNAMICS RK45 propagator:
+            </p>
+            <div style="display: flex; gap: 0.5rem; align-items: center;">
+              <input type="file" id="modA-ephemeris-file" accept=".csv,.txt,.oem" class="form-input" style="padding: 0.35rem; font-size: 0.75rem;">
+              <button id="modA-btn-diff-ephemeris" class="btn-secondary" style="white-space: nowrap;">📊 Diff Ephemeris</button>
+            </div>
+            <div id="modA-diff-results" style="margin-top: 0.5rem; display: none; font-family: var(--font-mono); font-size: 0.75rem; background: #02040a; padding: 0.6rem; border-radius: var(--radius-sm); border: 1px solid var(--border-glass);"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE B: UNCERTAINTY-AWARE MANEUVER PLANNER (FLAGSHIP)
+         ====================================================================== -->
+    <section id="tab-module-b" class="view-panel">
+      <div class="module-workspace-grid">
+        
+        <!-- Controls & Uncertainty Parameters -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge" style="background: rgba(255, 183, 3, 0.15); color: #ffb703; border-color: rgba(255, 183, 3, 0.4);">FLAGSHIP</span>
+              <div>
+                <h2 class="card-title">Uncertainty-Aware Planner</h2>
+                <div class="card-subtitle">Nonlinear Covariance & Chance Constraints</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">3D Vehicle & Target Model</label>
+            <select id="modB-vehicle-type" class="form-select">
+              <option value="CUBESAT" selected>🛰️ 6U CubeSat (Solar Panels, Antenna & Sensor Core)</option>
+              <option value="ROCKET">🚀 Orbit Transfer Stage Rocket (with Thrusters & Fins)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">NASA CARA CDM Scenario Preset</label>
+            <select id="modB-cdm-preset" class="form-select">
+              <option value="LEO_CARTOSAT_DEBRIS" selected>Cartosat-3 vs Delta-II R/B (509 km SSO)</option>
+              <option value="CARA_ALFANO_01">NASA CARA AlfanoTestCase01.cdm (Real CCSDS CDM)</option>
+            </select>
+            <div id="modB-cara-method" style="font-size: 0.7rem; color: #00f0ff; margin-top: 0.25rem; font-family: var(--font-mono);">NASA CARA PcCircle (64-pt Gauss-Chebyshev)</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Navigation & Sensor Accuracy Class</label>
+            <select id="modB-preset-nav" class="form-select">
+              <option value="COTS_GPS" selected>Standard COTS GPS (~100m, Lucky-7 flight standard)</option>
+              <option value="FIRMWARE_TUNED">Firmware-Tuned Space GPS (~15m, sub-m/s)</option>
+              <option value="STAR_TRACKER_XACT">Blue Canyon XACT Star Tracker (0.003° / 5m)</option>
+              <option value="TLE_ONLY">TLE Propagation Only (Degraded ~450m)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Initial Tracking Position Uncertainty (1σ)</span>
+              <span id="modB-sigma-r-val" class="unit-badge">100 m</span>
+            </div>
+            <input type="range" id="modB-sigma-r" class="form-range" min="5" max="500" step="5" value="100">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Velocity Uncertainty (1σ) <span class="unit-badge">cm/s</span></label>
+            <input type="number" id="modB-sigma-v" class="form-input" value="8" step="1">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Thruster Execution Error (1σ)</span>
+              <span id="modB-sigma-thrust-val" class="unit-badge">2.5%</span>
+            </div>
+            <input type="range" id="modB-sigma-thrust" class="form-range" min="0.5" max="6.0" step="0.5" value="2.5">
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="form-group">
+              <label class="form-label">Monte Carlo Particles</label>
+              <select id="modB-num-samples" class="form-select">
+                <option value="40">40 Particles (Fast)</option>
+                <option value="60" selected>60 Particles (Standard)</option>
+                <option value="120">120 Particles (High Res)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Safety Threshold (Pc)</label>
+              <select id="modB-risk-threshold" class="form-select">
+                <option value="0.0001">1e-4 (NASA Std)</option>
+                <option value="0.00001" selected>1e-5 (High Safety)</option>
+                <option value="0.000001">1e-6 (Conservative)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="modB-btn-run" class="btn-primary" style="width: 100%;">
+            <span>🎲 Run Monte Carlo Covariance Propagation</span>
+          </button>
+
+          <!-- Conjunction Risk Box -->
+          <div id="modB-alert-conjunction" class="conjunction-alert-card high-risk">
+            <div class="alert-icon-box">⚠️</div>
+            <div class="alert-content-box">
+              <h4>HIGH CONJUNCTION RISK</h4>
+              <p>Miss distance is within 3-sigma covariance envelope. Chance-constrained burn required.</p>
+            </div>
+          </div>
+
+          <!-- Conjunction Metrics -->
+          <div class="metric-grid-3">
+            <div class="metric-box">
+              <div class="metric-box-label">Collision Risk (Pc)</div>
+              <div id="modB-metric-pc" class="metric-box-val highlight-rose">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Miss Distance</div>
+              <div id="modB-metric-miss" class="metric-box-val">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">1σ Uncertainty</div>
+              <div id="modB-metric-cov" class="metric-box-val highlight-cyan">--</div>
+            </div>
+          </div>
+
+          <button id="modB-btn-plan-burn" class="btn-primary" style="width: 100%; margin-top: 0.75rem; background: linear-gradient(135deg, #10b981, #059669);">
+            <span>🛡️ Optimize Chance-Constrained Avoidance Burn</span>
+          </button>
+
+          <!-- Post-Burn Results -->
+          <div class="metric-grid-3" style="margin-top: 0.75rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Required Burn ΔV</div>
+              <div id="modB-metric-burn-dv" class="metric-box-val highlight-emerald">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Post-Burn Risk</div>
+              <div id="modB-metric-post-risk" class="metric-box-val highlight-emerald">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Safe Separation</div>
+              <div id="modB-metric-post-miss" class="metric-box-val">--</div>
+            </div>
+          </div>
+
+          <button id="modB-btn-export-cdm" class="btn-secondary" style="width: 100%; margin-top: 0.75rem;">
+            <span>📄 Export CCSDS 508.0 Conjunction Data Message (CDM)</span>
+          </button>
+        </div>
+
+        <!-- Dedicated 3D Covariance Viewport & 2D B-Plane Target Plane -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="visualizer-viewport-card">
+            <div class="hud-overlay-top">
+              <div class="hud-panel">
+                <div class="hud-telemetry-title">Module B: 4D Conjunction Encounter & Laser Rangefinder</div>
+                <div class="hud-telemetry-readout">
+                  <span id="modB-hud-tca" style="color: #ffb703;">TCA COUNTDOWN: T - 18:40 min</span>
+                  <span id="modB-hud-range" style="color: #00f0ff;">LASER RANGE: 14.82 km</span>
+                  <span id="modB-hud-status">STATUS: MONITORING ENCOUNTER</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-overlay-bottom">
+              <div class="viewport-controls-bar">
+                <button id="modB-btn-play-sim" class="btn-hud-icon active">▶ Play Encounter</button>
+                <button id="modB-btn-reset-sim" class="btn-hud-icon">⏮ Reset</button>
+                <span class="hud-telemetry-title" style="margin: 0 0.5rem 0 0.5rem;">Encounter Timeline:</span>
+                <input type="range" id="modB-time-slider" class="time-scrubber-slider" min="0" max="100" step="1" value="0">
+                <span id="modB-time-label" class="time-speed-label">T-60m</span>
+              </div>
+            </div>
+
+            <div id="modB-canvas-container" class="visualizer-canvas-container"></div>
+          </div>
+
+          <!-- 2D B-Plane Target Plane Canvas -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">2D B-Plane Conjunction Cross-Section (Encounter Impact Plane)</div>
+              <span class="module-badge">CCSDS B-PLANE TARGET</span>
+            </div>
+            <p style="font-size: 0.78rem; color: #94a3b8; margin-bottom: 0.5rem;">
+              Encounter cross-section normal to relative velocity vector. Displays 1σ, 2σ, 3σ dispersion ellipses, hard-body hazard radius ($R_{\text{hard}} = 5\text{m}$), and pre vs post-burn separation:
+            </p>
+            <div style="display: flex; gap: 1rem; align-items: center; justify-content: space-around; flex-wrap: wrap;">
+              <canvas id="modB-canvas-bplane" width="380" height="200" style="background: #02040a; border: 1px solid var(--border-glass); border-radius: var(--radius-md);"></canvas>
+              <div style="font-size: 0.78rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 0.4rem; min-width: 220px;">
+                <div><span style="color: #ffb703;">●</span> Nominal Miss: <strong id="modB-bplane-nominal">180.4 m</strong></div>
+                <div><span style="color: #10b981;">●</span> Post-Burn Mitigated: <strong id="modB-bplane-mitigated">--</strong></div>
+                <div><span style="color: #f43f5e;">⭕</span> Collision Hazard Zone: <strong>5.0 m</strong></div>
+                <div><span style="color: #00f0ff;">⬭</span> 3σ Covariance Envelope: <strong id="modB-bplane-3sigma">380 m</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE C: CISLUNAR TRAJECTORY DESIGN SUITE
+         ====================================================================== -->
+    <section id="tab-module-c" class="view-panel">
+      <div class="module-workspace-grid">
+        
+        <!-- CRTBP Controls -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge">MODULE C</span>
+              <div>
+                <h2 class="card-title">Cislunar Trajectory Suite</h2>
+                <div class="card-subtitle">Earth-Moon CRTBP, Lagrange Points & Halo Orbits</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Reference Frame</label>
+            <select id="modC-frame-select" class="form-select">
+              <option value="SYNODIC" selected>Earth-Moon Synodic Frame (Rotating / Fixed Moon)</option>
+              <option value="INERTIAL">Earth-Centered Inertial Frame (27.3-Day Moon Orbit & Rosette)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Orbit Family / Target</label>
+            <select id="modC-orbit-type" class="form-select">
+              <option value="HALO_L1_NORTH">L1 Northern Halo Orbit</option>
+              <option value="HALO_L1_SOUTH">L1 Southern Halo Orbit</option>
+              <option value="HALO_L2_NORTH">L2 Northern Halo Orbit</option>
+              <option value="HALO_L2_SOUTH">L2 Southern Halo Orbit</option>
+              <option value="GATEWAY_NRHO">Artemis Gateway NRHO (9:2 Moon Synodic)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Z-Axis Amplitude (Az)</span>
+              <span id="modC-amplitude-z-val" class="unit-badge">19,220 km</span>
+            </div>
+            <input type="range" id="modC-amplitude-z" class="form-range" min="0.01" max="0.15" step="0.01" value="0.05">
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 0.5rem;">
+            <button id="modC-btn-compute" class="btn-primary" style="flex: 1;">
+              <span>🌑 Compute Orbit</span>
+            </button>
+            <button id="modC-btn-animate" class="btn-secondary" style="flex: 1; border-color: var(--cyan-primary); color: #00f0ff;">
+              <span>▶ Animate Satellite</span>
+            </button>
+          </div>
+
+          <!-- Cislunar Metrics -->
+          <div class="metric-grid-2" style="margin-top: 1rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Jacobi Constant (C_J)</div>
+              <div id="modC-metric-jacobi" class="metric-box-val highlight-cyan">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Orbital Period</div>
+              <div id="modC-metric-period" class="metric-box-val highlight-gold">--</div>
+            </div>
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="metric-box">
+              <div class="metric-box-label">Distance from Moon</div>
+              <div id="modC-metric-perilune" class="metric-box-val">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Orbital Stability</div>
+              <div id="modC-metric-stability" class="metric-box-val" style="font-size: 0.85rem;">--</div>
+            </div>
+          </div>
+
+          <!-- Cislunar Features Toggles -->
+          <div style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.8rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="modC-toggle-manifolds" checked>
+              <span>Show Stable & Unstable Invariant Manifold Tubes (Wˢ / Wᵘ)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+              <input type="checkbox" id="modC-toggle-zvc" checked>
+              <span>Show Zero-Velocity Curves (Hill's Forbidden Realm)</span>
+            </label>
+          </div>
+
+        </div>
+
+        <!-- 3D CRTBP Viewport -->
+        <div class="visualizer-viewport-card">
+          <div class="hud-overlay-top">
+            <div class="hud-panel">
+              <div class="hud-telemetry-title" id="modC-hud-frame-title">Earth-Moon Synodic Rotating Frame</div>
+              <div class="hud-telemetry-readout">
+                <span id="modC-hud-primary">PRIMARY: EARTH (μ₁ = 0.9878) | SECONDARY: MOON (μ₂ = 0.0122)</span>
+                <span id="modC-hud-state">ORBIT STATE: CLOSED PERIODIC HALO (DIFF. CORRECTION CONVERGED)</span>
+              </div>
+            </div>
+          </div>
+          <div id="modC-canvas-container" class="visualizer-canvas-container"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE D: DEORBIT COMPLIANCE & DIFFERENTIAL DRAG
+         ====================================================================== -->
+    <section id="tab-module-d" class="view-panel">
+      <div class="module-workspace-grid">
+        
+        <!-- Compliance Parameters -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge">MODULE D</span>
+              <div>
+                <h2 class="card-title">Deorbit Compliance & Drag</h2>
+                <div class="card-subtitle">FCC 5-Year Rule & Drag Sail Sizing</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Initial Orbital Altitude</span>
+              <span id="modD-initial-alt-val" class="unit-badge">550 km</span>
+            </div>
+            <input type="range" id="modD-initial-alt" class="form-range" min="300" max="850" step="25" value="550">
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="form-group">
+              <label class="form-label">Satellite Mass <span class="unit-badge">kg</span></label>
+              <input type="number" id="modD-mass" class="form-input" value="4.0" step="0.5">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Cross-Section Area <span class="unit-badge">m²</span></label>
+              <input type="number" id="modD-area" class="form-input" value="0.03" step="0.01">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Drag Coefficient (Cd)</label>
+            <input type="number" id="modD-cd" class="form-input" value="2.2" step="0.1">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Solar / Geomagnetic Weather (GMAT CSSI 2004–2026)</label>
+            <select id="modD-weather-preset" class="form-select">
+              <option value="SOLAR_MIN">Solar Minimum Quiet (F10.7 = 72, Ap = 6)</option>
+              <option value="NOMINAL" selected>Moderate Solar Cycle (F10.7 = 135, Ap = 15)</option>
+              <option value="SOLAR_MAX">Solar Maximum Active (F10.7 = 215, Ap = 32)</option>
+              <option value="GEOMAG_STORM">Severe G4/G5 Geomagnetic Storm (F10.7 = 260, Ap = 110)</option>
+            </select>
+          </div>
+
+          <button id="modD-btn-compute" class="btn-primary" style="width: 100%;">
+            <span>⏳ Simulate Atmospheric Decay Timeline</span>
+          </button>
+
+          <!-- Status Banner -->
+          <div id="modD-banner-compliance" class="compliance-status-banner pass"></div>
+
+          <div class="metric-grid-3">
+            <div class="metric-box">
+              <div class="metric-box-label">Decay Lifetime</div>
+              <div id="modD-metric-lifetime" class="metric-box-val highlight-cyan">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">FCC Status</div>
+              <div id="modD-metric-compliance" class="metric-box-val highlight-emerald">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Ballistic Coeff (B)</div>
+              <div id="modD-metric-ballistic" class="metric-box-val">--</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+            <button id="modD-btn-size-sail" class="btn-primary" style="flex: 1; background: linear-gradient(135deg, #ffb703, #d97706); color: #02040a; font-weight: bold;">
+              <span>🪁 Size & Deploy Drag Sail in 3D</span>
+            </button>
+            <button id="modD-btn-play-decay" class="btn-secondary" style="flex: 1; border-color: var(--cyan-primary); color: #00f0ff;">
+              <span>▶ Play Spiral Decay</span>
+            </button>
+          </div>
+
+          <div class="metric-grid-2" style="margin-top: 0.5rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Required Sail Area</div>
+              <div id="modD-metric-sail-area" class="metric-box-val highlight-gold">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Sail Dimensions</div>
+              <div id="modD-metric-sail-dim" class="metric-box-val">--</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3D Decay Viewport & Decay History Chart -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="visualizer-viewport-card" style="height: 380px;">
+            <div class="hud-overlay-top">
+              <div class="hud-panel">
+                <div class="hud-telemetry-title">Module D: 3D Orbital Decay & Drag Sail Deployment</div>
+                <div class="hud-telemetry-readout">
+                  <span id="modD-hud-alt">ALTITUDE: 550.0 km</span>
+                  <span id="modD-hud-q">DYNAMIC PRESSURE: 0.002 N/m²</span>
+                  <span id="modD-hud-state" style="color: #00f0ff;">SAIL STATUS: STOWED</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-overlay-bottom">
+              <div class="viewport-controls-bar">
+                <button id="modD-btn-reset-decay" class="btn-hud-icon">⏮ Reset</button>
+                <span class="hud-telemetry-title" style="margin: 0 0.5rem 0 0.5rem;">Decay Progress:</span>
+                <input type="range" id="modD-decay-slider" class="time-scrubber-slider" min="0" max="100" step="1" value="0">
+                <span id="modD-decay-label" class="time-speed-label">0%</span>
+              </div>
+            </div>
+
+            <div id="modD-canvas-container" class="visualizer-canvas-container"></div>
+          </div>
+
+          <!-- Decay Timeline Chart Card -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Orbital Altitude Decay History vs. FCC 5-Year Threshold</div>
+              <span class="module-badge">NRLMSISE-00 / EXPONENTIAL DRAG</span>
+            </div>
+            <div class="chart-container-card" style="height: 220px;">
+              <canvas id="modD-chart-decay"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE E: LOW-THRUST / ELECTRIC PROPULSION OPTIMIZER
+         ====================================================================== -->
+    <section id="tab-module-e" class="view-panel">
+      <div class="module-workspace-grid">
+        
+        <!-- Controls -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge">MODULE E</span>
+              <div>
+                <h2 class="card-title">Low-Thrust Optimizer</h2>
+                <div class="card-subtitle">Successive Convexification & Continuous Spirals</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">3D Vehicle & Propulsion Model</label>
+            <select id="modE-vehicle-type" class="form-select">
+              <option value="CUBESAT" selected>🛰️ Electric 6U CubeSat (with Deployable Solar Arrays & Ion Plume)</option>
+              <option value="ROCKET">🚀 Space Tug Rocket Stage (with High-Thrust Hall Thruster Plume)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Flown Propulsion Hardware Preset</label>
+            <select id="modE-preset-thruster" class="form-select">
+              <option value="BUSEK_BIT3">Busek BIT-3 (Gridded Ion / Iodine, 1.1 mN, 2150s - Artemis-1)</option>
+              <option value="BUSEK_BHT200" selected>Busek BHT-200 (Hall-Effect, 13 mN, 1390s - TacSat-2)</option>
+              <option value="BUSEK_BHT100">Busek BHT-100 (Low-Power Hall, 7 mN, 1000s)</option>
+              <option value="AEROJET_MPS120">Aerojet Rocketdyne MPS-120 (Monopropellant, 1 N, 225s)</option>
+              <option value="VACCO_MIPS">VACCO Standard MiPS (Cold Gas, 25 mN, 65s - MarCO)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">CubeSat Form Factor Standard</label>
+            <select id="modE-preset-formfactor" class="form-select">
+              <option value="1U">1U CubeSat (1.33 kg limit)</option>
+              <option value="2U">2U CubeSat (2.66 kg limit, EIRSAT-1 Class)</option>
+              <option value="3U">3U CubeSat (4.00 kg limit, MinXSS Class)</option>
+              <option value="6U" selected>6U CubeSat (12.00 kg limit, Lunar IceCube)</option>
+              <option value="12U">12U SmallSat (24.00 kg limit)</option>
+              <option value="27U">27U SmallSat (54.00 kg limit)</option>
+            </select>
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="form-group">
+              <label class="form-label">Initial Alt <span class="unit-badge">km</span></label>
+              <input type="number" id="modE-r1-alt" class="form-input" value="500">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Target Alt <span class="unit-badge">km</span></label>
+              <input type="number" id="modE-r2-alt" class="form-input" value="35786">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Thruster Thrust (F)</span>
+              <span id="modE-thrust-mn-val" class="unit-badge">13 mN</span>
+            </div>
+            <input type="range" id="modE-thrust-mn" class="form-range" min="1" max="100" step="1" value="13">
+          </div>
+
+          <div class="metric-grid-3">
+            <div class="form-group">
+              <label class="form-label">Isp <span class="unit-badge">sec</span></label>
+              <input type="number" id="modE-isp" class="form-input" value="1390">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Wet Mass <span class="unit-badge">kg</span></label>
+              <input type="number" id="modE-mass" class="form-input" value="12.0">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Plane Change</label>
+              <input type="number" id="modE-delta-inc" class="form-input" value="28.5">
+            </div>
+          </div>
+
+          <button id="modE-btn-compute" class="btn-primary" style="width: 100%;">
+            <span>⚙️ Solve Successive Convexification (SCvx)</span>
+          </button>
+
+          <!-- Metrics -->
+          <div class="metric-grid-2" style="margin-top: 1rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Total Delta-V</div>
+              <div id="modE-metric-dv" class="metric-box-val highlight-cyan">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Propellant Consumed</div>
+              <div id="modE-metric-fuel" class="metric-box-val highlight-gold">--</div>
+            </div>
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="metric-box">
+              <div class="metric-box-label">Spiral Duration</div>
+              <div id="modE-metric-duration" class="metric-box-val">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Spiral Revolutions</div>
+              <div id="modE-metric-revs" class="metric-box-val">--</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 3D Continuous Spiral Canvas & SCvx Table -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="visualizer-viewport-card" style="height: 380px;">
+            <div class="hud-overlay-top">
+              <div class="hud-panel">
+                <div class="hud-telemetry-title">Module E: Continuous Low-Thrust Spiral & Ion Thruster Plume</div>
+                <div class="hud-telemetry-readout">
+                  <span id="modE-hud-alt">ALTITUDE: 500.0 km</span>
+                  <span id="modE-hud-vel">VELOCITY: 7.613 km/s</span>
+                  <span id="modE-hud-fuel" style="color: #ffb703;">FUEL CONSUMED: 0.00 kg</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hud-overlay-bottom">
+              <div class="viewport-controls-bar">
+                <button id="modE-btn-play-sim" class="btn-hud-icon active">▶ Play Spiral</button>
+                <button id="modE-btn-reset-sim" class="btn-hud-icon">⏮ Reset</button>
+                <span class="hud-telemetry-title" style="margin: 0 0.5rem 0 0.5rem;">Spiral Progress:</span>
+                <input type="range" id="modE-time-slider" class="time-scrubber-slider" min="0" max="100" step="1" value="0">
+                <span id="modE-time-label" class="time-speed-label">0%</span>
+              </div>
+            </div>
+
+            <div id="modE-canvas-container" class="visualizer-canvas-container"></div>
+          </div>
+
+          <!-- SCvx Convergence & Iteration Table -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Successive Convexification (SCvx) Convergence Monitor</div>
+              <span class="module-badge">SECOND-ORDER CONE PROGRAM (SOCP)</span>
+            </div>
+
+            <div class="chart-container-card" style="height: 180px;">
+              <canvas id="modE-chart-scvx"></canvas>
+            </div>
+
+            <table class="convergence-table" style="margin-top: 0.75rem;">
+              <thead>
+                <tr>
+                  <th>Iteration</th>
+                  <th>Cost (ΔV)</th>
+                  <th>Constraint Viol.</th>
+                  <th>Trust Radius</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="modE-table-scvx-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE F: OPERATIONS DASHBOARD & 3D DIGITAL TWIN
+         ====================================================================== -->
+    <section id="tab-module-f" class="view-panel">
+      <div class="module-workspace-grid">
+        
+        <!-- Telemetry & Ground Track Controls -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge">MODULE F</span>
+              <div>
+                <h2 class="card-title">Live 3D Digital Twin</h2>
+                <div class="card-subtitle">Real-Time Telemetry & Ground Station Network</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metric-grid-2">
+            <div class="form-group">
+              <label class="form-label">3D Vehicle Model</label>
+              <select id="modF-vehicle-type" class="form-select">
+                <option value="CUBESAT" selected>🛰️ 6U CubeSat</option>
+                <option value="ROCKET">🚀 PSLV Stage</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Live SGP4 NORAD TLE</label>
+              <select id="modF-tle-select" class="form-select">
+                <option value="CARTOSAT_3" selected>Cartosat-3 (44804)</option>
+                <option value="ISS">ISS ZARYA (25544)</option>
+                <option value="HUBBLE">Hubble HST (20580)</option>
+                <option value="GMAT_EXAMPLESAT">GMAT ExampleSat (27421)</option>
+                <option value="COSMOS_2251_DEB">Cosmos 2251 DEB (34454)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Latitude</span>
+              <span id="modF-tlm-lat" class="telemetry-item-value">12.97°</span>
+              <span class="telemetry-item-sub">Subsatellite Point</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Longitude</span>
+              <span id="modF-tlm-lon" class="telemetry-item-value">77.59°</span>
+              <span class="telemetry-item-sub">Bengaluru Pass</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Altitude</span>
+              <span id="modF-tlm-alt" class="telemetry-item-value">509.2 km</span>
+              <span class="telemetry-item-sub">Cartosat-3 SSO</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Velocity</span>
+              <span id="modF-tlm-vel" class="telemetry-item-value">7.612 km/s</span>
+              <span class="telemetry-item-sub">Orbit Speed</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Array Power</span>
+              <span id="modF-tlm-pwr" class="telemetry-item-value">45.2 W</span>
+              <span class="telemetry-item-sub">Sunlit Arc</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Propellant</span>
+              <span id="modF-tlm-prop" class="telemetry-item-value">1.84 kg</span>
+              <span class="telemetry-item-sub">ΔV: 342 m/s</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Solar / Eclipse</span>
+              <span id="modF-tlm-eclipse" class="telemetry-item-value" style="font-size: 0.9rem;">FULL_SUN</span>
+              <span class="telemetry-item-sub">Escobal Cone</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Battery SoC</span>
+              <span id="modF-tlm-soc" class="telemetry-item-value">96.4%</span>
+              <span class="telemetry-item-sub">Basilisk EPS</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">MRP / RW</span>
+              <span id="modF-tlm-mrp" class="telemetry-item-value" style="font-size: 0.78rem;">0.078 | 2420 rpm</span>
+              <span class="telemetry-item-sub">Basilisk GNC</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Topocentric RF</span>
+              <span id="modF-tlm-doppler" class="telemetry-item-value" style="font-size: 0.78rem;">El --° | Δf 0 kHz</span>
+              <span class="telemetry-item-sub">Orekit S-Band</span>
+            </div>
+          </div>
+
+          <div class="metric-grid-2" style="margin-top: 1rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Next Ground Station Pass</div>
+              <div class="metric-box-val highlight-emerald">ISTRAC Bengaluru (T-14 min)</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.2rem;">Elevation: 68° max | Duration: 8.4 mins</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Scheduled Maneuver</div>
+              <div class="metric-box-val highlight-gold">Phasing Burn (ΔV = 0.42 m/s)</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.2rem;">Window: 2026-08-23 04:30 UTC</div>
+            </div>
+          </div>
+
+          <!-- 2D Ground Track Canvas Map -->
+          <div style="margin-top: 1rem;">
+            <div class="card-header" style="margin-bottom: 0.3rem;">
+              <div class="card-title" style="font-size: 0.85rem;">2D Ground Track & Ground Station Footprints</div>
+              <span class="module-badge">ISTRAC NETWORK</span>
+            </div>
+            <canvas id="modF-canvas-groundtrack" style="width: 100%; height: 200px; border-radius: var(--radius-md); border: 1px solid var(--border-glass);" width="750" height="200"></canvas>
+          </div>
+
+        </div>
+
+        <!-- 3D Digital Twin Globe Viewport -->
+        <div class="visualizer-viewport-card" style="height: 600px;">
+          <div class="hud-overlay-top">
+            <div class="hud-panel">
+              <div class="hud-telemetry-title">Module F: Real-Time 3D Digital Twin & Tracking</div>
+              <div class="hud-telemetry-readout">
+                <span>ORBIT: 509 km SSO POLAR INCLINATION 97.45°</span>
+                <span>GROUND STATIONS: ISTRAC, SVALBARD, DSN GOLDSTONE/MADRID/CANBERRA</span>
+                <span>MODELS: PROCEDURAL 3D SATELLITE / ROCKET & RADAR DISHES</span>
+              </div>
+            </div>
+          </div>
+          <div id="modF-canvas-container" class="visualizer-canvas-container"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         MODULE G: INTERPLANETARY SOLAR SYSTEM ORRERY & GMAT / REPOS WORKBENCH
+         ====================================================================== -->
+    <section id="tab-module-g" class="view-panel">
+      <div class="module-workspace-grid">
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge" style="background: rgba(255,183,3,0.2); color: #ffb703;">MODULE G</span>
+              <div>
+                <h2 class="card-title">Interplanetary & GMAT Lab</h2>
+                <div class="card-subtitle">Izzo-2015 Lambert • JPL Ephemerides • NASA GMAT Script Bridge</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Target Planet (from Earth Departure)</label>
+            <select id="modG-target-planet" class="form-select">
+              <option value="VENUS">♀ Venus (Inner Transfer / Gravity Assist)</option>
+              <option value="MARS" selected>♂ Mars (Hohmann / Type-I Ballistic Window)</option>
+              <option value="JUPITER">♃ Jupiter (High-C3 Outer System)</option>
+              <option value="SATURN">♄ Saturn (Deep Space Flagship)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; gap: 0.5rem;">
+            <button id="modG-btn-solve" class="btn-primary" style="flex: 1;">
+              <span>🧮 Solve Izzo Lambert</span>
+            </button>
+            <button id="modG-btn-play" class="btn-secondary" style="flex: 1;">
+              <span>⏸ Pause Cruise</span>
+            </button>
+          </div>
+
+          <div class="metric-grid-2" style="margin-top: 0.9rem;">
+            <div class="metric-box">
+              <div class="metric-box-label">Launch Energy (C3)</div>
+              <div id="modG-metric-c3" class="metric-box-val highlight-cyan">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Total Mission ΔV</div>
+              <div id="modG-metric-dv" class="metric-box-val highlight-gold">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Optimal TOF</div>
+              <div id="modG-metric-tof" class="metric-box-val">--</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-box-label">Gravity-Assist Bonus</div>
+              <div id="modG-metric-flyby" class="metric-box-val highlight-emerald" style="font-size: 0.85rem;">--</div>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.9rem;">
+            <div class="card-header" style="margin-bottom: 0.35rem;">
+              <div class="card-title" style="font-size: 0.85rem;">Interplanetary Porkchop Plot (pykep / poliastro)</div>
+            </div>
+            <canvas id="modG-canvas-porkchop" class="porkchop-canvas" width="420" height="170"></canvas>
+          </div>
+
+          <div style="margin-top: 0.9rem;">
+            <div class="card-header" style="margin-bottom: 0.35rem;">
+              <div class="card-title" style="font-size: 0.85rem;">NASA GMAT Mission Script Exporter</div>
+              <span class="module-badge">EGM96 + RK89</span>
+            </div>
+            <textarea id="modG-gmat-script-preview" readonly style="width: 100%; height: 140px; background: #02050c; color: #7dd3fc; border: 1px solid var(--border-glass); border-radius: var(--radius-sm); padding: 0.5rem; font-family: var(--font-mono); font-size: 0.68rem; resize: vertical;"></textarea>
+            <div style="display: flex; gap: 0.5rem; margin-top: 0.45rem;">
+              <button id="modG-btn-gmat-refresh" class="btn-secondary" style="flex: 1;">↻ Sync From Mod A/G</button>
+              <button id="modG-btn-gmat-download" class="btn-primary" style="flex: 1; background: linear-gradient(135deg,#ffb703,#d97706); color: #02040a; font-weight: 700;">⬇ Download .script</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div class="visualizer-viewport-card" style="height: 500px;">
+            <div class="hud-overlay-top">
+              <div class="hud-panel">
+                <div class="hud-telemetry-title">3D Heliocentric Solar System Orrery (JPL J2000 + NASA GMAT Textures)</div>
+                <div class="hud-telemetry-readout">
+                  <span id="modG-hud-summary">EARTH → MARS | IZZO-2015 LAMBERT SOLVER</span>
+                </div>
+              </div>
+            </div>
+            <div id="modG-canvas-container" class="visualizer-canvas-container"></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">Integrated Aerospace Engine Stack (10 Cloned Repos + NASA GMAT)</div>
+              <span class="module-badge">ALL ACTIVE</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.55rem; font-size: 0.74rem; font-family: var(--font-mono);">
+              <div style="padding: 0.45rem; background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 6px;"><strong>NASA GMAT</strong><br><span style="color:#94a3b8;">Textures, HYG v3 Stars, Constellations, CSSI Weather, .script Export</span></div>
+              <div style="padding: 0.45rem; background: rgba(0,240,255,0.07); border: 1px solid rgba(0,240,255,0.28); border-radius: 6px;"><strong>NASA CARA Tools</strong><br><span style="color:#94a3b8;">PcCircle 64-pt Gauss-Chebyshev & CCSDS CDM Parser</span></div>
+              <div style="padding: 0.45rem; background: rgba(0,240,255,0.07); border: 1px solid rgba(0,240,255,0.28); border-radius: 6px;"><strong>esa/pykep + poliastro</strong><br><span style="color:#94a3b8;">Izzo-2015 Multi-Rev Lambert, Flybys & Planetary Constants</span></div>
+              <div style="padding: 0.45rem; background: rgba(157,78,221,0.09); border: 1px solid rgba(157,78,221,0.32); border-radius: 6px;"><strong>python-sgp4</strong><br><span style="color:#94a3b8;">Full TLE Parser & WGS84 SGP4 Drag/J2/J4 Propagator</span></div>
+              <div style="padding: 0.45rem; background: rgba(157,78,221,0.09); border: 1px solid rgba(157,78,221,0.32); border-radius: 6px;"><strong>Orekit + ANISE</strong><br><span style="color:#94a3b8;">JD/GMST, WGS84 ECEF, SEZ Look Angles, Doppler & Eclipse</span></div>
+              <div style="padding: 0.45rem; background: rgba(255,183,3,0.08); border: 1px solid rgba(255,183,3,0.3); border-radius: 6px;"><strong>AVS Basilisk</strong><br><span style="color:#94a3b8;">MRP Feedback Control, RW Momentum & Solar/EPS Model</span></div>
+              <div style="padding: 0.45rem; background: rgba(255,183,3,0.08); border: 1px solid rgba(255,183,3,0.3); border-radius: 6px;"><strong>OpenSCvx</strong><br><span style="color:#94a3b8;">Penalized Trust Region (PTR) Low-Thrust Optimizer</span></div>
+              <div style="padding: 0.45rem; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 6px;"><strong>tudatpy + vue-cesium</strong><br><span style="color:#94a3b8;">J3/J4 + 3rd-Body Dynamics & 3D Coverage Rings</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         GRAND UNIFIED FLIGHT SIMULATOR (ALL MODULES COMBINED IN 3D)
+         ====================================================================== -->
+    <section id="tab-flight-sim" class="view-panel">
+      <div class="module-workspace-grid">
+        
+        <!-- Left Column: Mission Control Telemetry & Controls -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="module-badge" style="background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(157, 78, 221, 0.3)); color: #00f0ff; border-color: rgba(0, 240, 255, 0.4);">END-TO-END SIMULATOR</span>
+              <div>
+                <h2 class="card-title">Grand Unified Flight Simulator</h2>
+                <div class="card-subtitle">Complete Flight Journey Combining All Modules (A → B → E → C → D)</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Play & Speed Controls -->
+          <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+            <button id="flight-sim-btn-play" class="btn-primary" style="flex: 2; font-size: 0.95rem; padding: 0.7rem; justify-content: center; background: linear-gradient(135deg, #00f0ff, #9d4edd); box-shadow: 0 4px 20px rgba(0, 240, 255, 0.4);">
+              <span>▶ Launch Flight Simulation</span>
+            </button>
+            <button id="flight-sim-btn-reset" class="btn-secondary" style="flex: 1; justify-content: center;">
+              <span>↺ Reset</span>
+            </button>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">
+              <span>Simulation Speed Multiplier</span>
+              <select id="flight-sim-speed-select" class="form-select" style="width: auto; padding: 0.2rem 0.6rem; font-size: 0.75rem;">
+                <option value="1.0" selected>1.0x (Real-time Flow)</option>
+                <option value="2.5">2.5x (Fast Forward)</option>
+                <option value="6.0">6.0x (Warp Progression)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 5-Phase Interactive Flight Journey Timeline -->
+          <div class="flight-phase-timeline">
+            <div class="phase-step-btn active" data-phase="1">
+              <div class="phase-step-num">1</div>
+              <div class="phase-step-info">
+                <div class="phase-step-title">Stage 1: Launch & LEO Injection (Module A)</div>
+                <div class="phase-step-sub">Rocket liftoff & insertion into 400 km parking orbit (V = 7.67 km/s)</div>
+              </div>
+            </div>
+
+            <div class="phase-step-btn" data-phase="2">
+              <div class="phase-step-num">2</div>
+              <div class="phase-step-info">
+                <div class="phase-step-title">Stage 2: In-Orbit Conjunction & Avoidance (Module B)</div>
+                <div class="phase-step-sub">Debris threat (Pc = 4.2e-3) & chance-constrained burn (Pc &lt; 1e-8)</div>
+              </div>
+            </div>
+
+            <div class="phase-step-btn" data-phase="3">
+              <div class="phase-step-num">3</div>
+              <div class="phase-step-info">
+                <div class="phase-step-title">Stage 3: Low-Thrust SCvx Electric Spiral (Module E)</div>
+                <div class="phase-step-sub">Busek BIT-3 continuous ion propulsion & multi-rev orbit boost</div>
+              </div>
+            </div>
+
+            <div class="phase-step-btn" data-phase="4">
+              <div class="phase-step-num">4</div>
+              <div class="phase-step-info">
+                <div class="phase-step-title">Stage 4: Cislunar TLI & Artemis NRHO Capture (Module C)</div>
+                <div class="phase-step-sub">Trans-Lunar injection & arrival at Earth-Moon L2 9:2 Halo Orbit</div>
+              </div>
+            </div>
+
+            <div class="phase-step-btn" data-phase="5">
+              <div class="phase-step-num">5</div>
+              <div class="phase-step-info">
+                <div class="phase-step-title">Stage 5: Mission Success & FCC Drag Sail Deorbit (Module D)</div>
+                <div class="phase-step-sub">Deployable 0.35 m² drag sail deployment & compliant disposal</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Telemetry Stream Ticker -->
+          <div class="telemetry-grid" style="margin-top: 1rem;">
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Mission Elapsed Time</span>
+              <span id="flight-sim-tlm-met" class="telemetry-item-value highlight-cyan">T+00:00:00</span>
+              <span class="telemetry-item-sub">Ground Sync UTC</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Altitude</span>
+              <span id="flight-sim-tlm-alt" class="telemetry-item-value">400.0 km</span>
+              <span class="telemetry-item-sub">Radial Distance</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Inertial Speed</span>
+              <span id="flight-sim-tlm-vel" class="telemetry-item-value">7.670 km/s</span>
+              <span class="telemetry-item-sub">Vis-Viva State</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Remaining Fuel</span>
+              <span id="flight-sim-tlm-fuel" class="telemetry-item-value highlight-gold">12.00 kg (100%)</span>
+              <span class="telemetry-item-sub">ΔV Budget Margin</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Collision Risk (Pc)</span>
+              <span id="flight-sim-tlm-risk" class="telemetry-item-value highlight-emerald">1.0e-8</span>
+              <span class="telemetry-item-sub">Safety Envelope</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="telemetry-item-label">Propulsion Status</span>
+              <span id="flight-sim-tlm-thruster" class="telemetry-item-value" style="font-size: 0.8rem; color: #cbd5e1;">Booster Active</span>
+              <span class="telemetry-item-sub">Thrust Vector State</span>
+            </div>
+          </div>
+
+          <!-- Mission Flight Event Terminal -->
+          <div style="margin-top: 1rem;">
+            <div class="card-header" style="margin-bottom: 0.3rem;">
+              <div class="card-title" style="font-size: 0.85rem;">Flight Event Stream & Mission Milestones</div>
+              <span class="module-badge" style="background: rgba(16, 185, 129, 0.15); color: #10b981; border-color: rgba(16, 185, 129, 0.4);">LIVE</span>
+            </div>
+            <div id="flight-sim-event-log" class="flight-event-terminal"></div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Cinematic 3D Multi-Body Mission Viewport -->
+        <div class="visualizer-viewport-card" style="height: 680px;">
+          <div class="hud-overlay-top">
+            <div class="hud-panel">
+              <div class="hud-telemetry-title">Grand Unified Flight Viewport</div>
+              <div class="hud-telemetry-readout">
+                <span id="flight-sim-tlm-phase">Phase 1: Launch & LEO Insertion (Module A)</span>
+                <span id="flight-sim-ode-ticker" style="color: #ffb703; font-family: var(--font-mono); font-weight: bold;">ODE: r̈ = -μ/r³ r + a_J2 + T/m | v = √(μ(2/r - 1/a))</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Camera Tracking Modes -->
+          <div class="hud-overlay-bottom">
+            <div class="viewport-controls-bar">
+              <span class="hud-telemetry-title" style="margin: 0; margin-right: 0.4rem;">Camera:</span>
+              <button id="flight-sim-cam-follow" class="btn-hud-icon active">🛰️ Follow Vehicle</button>
+              <button id="flight-sim-cam-earth" class="btn-hud-icon">🌍 Earth View</button>
+              <button id="flight-sim-cam-moon" class="btn-hud-icon">🌕 Moon / NRHO</button>
+            </div>
+          </div>
+
+          <!-- 3D Canvas Container -->
+          <div id="flight-sim-canvas-container" class="visualizer-canvas-container"></div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       SCRIPTS (Loaded in exact dependency order)
+       ========================================================================== -->
+  <!-- Core Astrodynamics & Math -->
+  <script src="assets/js/core/constants.js"></script>
+  <script src="assets/js/core/math_utils.js"></script>
+  <script src="assets/js/core/orbital_mechanics.js"></script>
+  <script src="assets/js/core/frames_time.js"></script>
+  <script src="assets/js/core/sgp4_engine.js"></script>
+  <script src="assets/js/core/gmat_bridge.js"></script>
+  <script src="assets/js/core/transfers.js"></script>
+  <script src="assets/js/core/crtbp.js"></script>
+  <script src="assets/js/core/optimal_control.js"></script>
+  <script src="assets/js/core/deorbit.js"></script>
+
+  <!-- 3D & 2D Visualizers -->
+  <script src="assets/js/visualizer/realism.js"></script>
+  <script src="assets/js/visualizer/models.js"></script>
+  <script src="assets/js/visualizer/scene3d.js"></script>
+  <script src="assets/js/visualizer/crtbp_view.js"></script>
+  <script src="assets/js/visualizer/plots.js"></script>
+
+  <!-- Module Workspaces -->
+  <script src="assets/js/modules/module_a.js"></script>
+  <script src="assets/js/modules/module_b.js"></script>
+  <script src="assets/js/modules/module_c.js"></script>
+  <script src="assets/js/modules/module_d.js"></script>
+  <script src="assets/js/modules/module_e.js"></script>
+  <script src="assets/js/modules/module_f.js"></script>
+  <script src="assets/js/modules/module_g.js"></script>
+
+  <!-- Grand Unified Flight Simulator Controller -->
+  <script src="assets/js/modules/flight_simulator.js"></script>
+
+  <!-- Master App -->
+  <script src="assets/js/app.js"></script>
+
+</body>
+</html>
