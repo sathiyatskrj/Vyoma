@@ -1,87 +1,337 @@
-# VYOMA ASTRODYNAMICS (व्योम) 🛰️
-### *V.Y.O.M.A. — Vectorized Yield-Optimization & Mission Astrodynamics*
-**Next-Gen Autonomous Mission Design, Trajectory Optimization & Space Situational Awareness Suite**
+VYOMA — Astrodynamics & Mission Analysis Workbench
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-cyan.svg)](LICENSE)
-[![Physics: RK45 & SCvx](https://img.shields.io/badge/Physics-RK4%20%2F%20RK45%20%2F%20SCvx-emerald.svg)](assets/js/core/)
-[![Standards: Cal Poly CubeSat & IS4OM](https://img.shields.io/badge/Standards-Cal%20Poly%20%26%20IS4OM-gold.svg)](assets/js/core/constants.js)
-[![Heritage: ISRO & IN-SPACe Compatible](https://img.shields.io/badge/Ecosystem-ISRO%20%2F%20IN--SPACe%20%2F%20NewSpace-orange.svg)](data/reference-data.md)
+<p align="center">
+  <strong>An experimental, browser-based platform for orbital mechanics, spacecraft trajectory analysis, conjunction assessment, and space mission visualisation.</strong>
+</p><p align="center">
+  <a href="https://github.com/sathiyatskrj/Vyoma">GitHub Repository</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>---
 
-**VYOMA Astrodynamics** (*Vyoma* / व्योम = Cosmos / Celestial Expanse in Sanskrit, matching ISRO's *Vyommitra* and *Gaganyaan* heritage) is a modern, high-performance astrodynamics computation, autonomous trajectory optimization, and space situational awareness (SSA) suite. Engineered to compete with and exceed legacy desktop packages (AGI STK, ASTOS, NASA GMAT), VYOMA delivers zero-dependency, real-time 3D flight dynamics modeling directly in the browser and across API endpoints.
+Overview
+
+VYOMA is an experimental astrodynamics and space mission-analysis workbench developed to bring several areas of spacecraft dynamics and orbital mechanics into a unified interactive environment.
+
+The project combines browser-based 3D visualisation, mathematical models, numerical propagation, trajectory calculations, and experimental mission-analysis algorithms.
+
+Its objective is to make complex astrodynamics concepts more accessible while providing a foundation for further development of computational tools for satellite mission design, conjunction analysis, interplanetary transfers, and spacecraft simulation.
+
+VYOMA is designed around seven interconnected modules, supported by a JavaScript-based computational core and a Python reference engine.
+
+«Project status: Research and educational prototype. Numerical methods and advanced modules are under active development and require further independent validation. VYOMA is not certified or intended for operational spacecraft control, safety-critical conjunction decisions, or flight operations.»
+
+Features
+
+Module A — Mission Design & Orbital Mechanics
+
+Tools for preliminary orbital analysis and transfer calculations.
+
+- Classical orbital element conversions.
+- Cartesian position and velocity transformations.
+- Hohmann transfer calculations.
+- Bi-elliptic transfer calculations.
+- Orbital plane-change calculations.
+- Lambert boundary-value problem solver.
+- Multi-revolution Lambert transfer experimentation.
+- Orbital propagation and selected perturbation models.
+- Preliminary interplanetary transfer visualisation.
+
+Current limitations: Planetary positions are based on approximate mean Keplerian elements rather than a full precision JPL SPICE/DE ephemeris integration.
+
+Module B — Conjunction Assessment & Collision Avoidance
+
+An experimental environment for investigating satellite close approaches and collision-risk calculations.
+
+- Relative orbital state calculations.
+- Monte Carlo uncertainty propagation.
+- Covariance estimation from sampled trajectories.
+- Encounter-plane construction.
+- Numerical collision-probability calculations inspired by PcCircle methods.
+- Experimental conjunction mitigation manoeuvre estimation.
+- Conjunction data handling and visualisation.
+
+Current limitations: The implementation is not an operational space-surveillance pipeline. Its probability calculations and mitigation methods require independent validation against authoritative reference cases, including NASA CARA methods. Demonstration scenarios may use synthetic object data.
+
+Module C — Cislunar & Three-Body Dynamics
+
+A computational environment for studying Earth–Moon dynamics and restricted three-body problems.
+
+- Circular Restricted Three-Body Problem (CR3BP).
+- Equations of motion in the rotating frame.
+- Jacobi constant calculations.
+- Lagrange point estimation.
+- Numerical trajectory propagation.
+- Preliminary periodic-orbit and halo-orbit experimentation.
+- Earth–Moon trajectory visualisation.
+
+Current limitations: Periodic-orbit correction, stability analysis, and high-fidelity trajectory validation remain development areas. The module should be treated as an experimental research environment.
+
+Module D — Orbital Decay & Deorbit Analysis
+
+Preliminary calculations for orbital lifetime and deorbit scenarios.
+
+- Atmospheric density approximations.
+- Atmospheric drag modelling.
+- Ballistic coefficient calculations.
+- Simplified orbital decay estimation.
+- Deorbit and drag-sail scenario visualisation.
+- Preliminary sensitivity analysis.
+
+Current limitations: The present atmospheric model uses an exponential-density approximation with empirical solar and geomagnetic scaling. It is not a full NRLMSISE-00 implementation. Lifetime and re-entry estimates must not be treated as validated predictions.
+
+Module E — Low-Thrust Trajectory Analysis
+
+An experimental environment for studying low-thrust transfers.
+
+- Edelbaum-style analytical transfer estimates.
+- Preliminary low-thrust trajectory modelling.
+- Experimental successive-convexification-inspired optimisation workflow.
+- Trajectory and convergence visualisation.
+
+Current limitations: The current SCvx-style implementation is a prototype and does not yet constitute a validated convex optimisation solver. Its displayed convergence history and trajectory must not be interpreted as a verified optimal solution.
+
+Module F — Spacecraft Operations & Flight Simulation
+
+An interactive environment for satellite propagation and spacecraft scenario visualisation.
+
+- TLE parsing and local satellite catalogues.
+- Experimental SGP4-related propagation implementation.
+- Coordinate-frame and time utilities.
+- Ground-station geometry.
+- Satellite visibility and pass visualisation.
+- Simulated spacecraft state and telemetry displays.
+- Interactive 3D orbit visualisation.
+
+Current limitations: The current catalogue is locally supplied rather than a guaranteed live tracking feed. Displayed spacecraft health and telemetry values are simulated or illustrative where not explicitly sourced from real data. SGP4 implementation accuracy requires comparison against established reference test vectors.
+
+Module G — Interplanetary Mission Design & GMAT Workbench
+
+A preliminary environment for interplanetary trajectory investigation and integration workflows.
+
+- Planetary heliocentric state approximation.
+- Lambert interplanetary transfer calculations.
+- Preliminary patched-conic analysis.
+- Flyby-related calculations.
+- Porkchop plot generation.
+- GMAT mission-script generation and export.
+
+Current limitations: Planetary state calculations use approximate mean elements. The GMAT bridge currently generates downloadable script files; it does not itself demonstrate execution of GMAT or automatic validation of returned GMAT results.
 
 ---
 
-## 🎯 Enterprise Platform Architecture
+Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                   VYOMA ASTRODYNAMICS PLATFORM (व्योम)                      │
-├─────────────────────────────────────────────────────────────────────────────┤
-│  [Module A: Mission Design]        │  [Module B: Uncertainty & Avoidance]   │
-│  - RK45 Adaptive Integration       │  - Monte Carlo Covariance Propagation  │
-│  - J2/J3/J4 + SRP Perturbations    │  - B-Plane Collision Probability (Pc)  │
-│  - Lambert Universal Variable      │  - Chance-Constrained Minimum-Δv Burn  │
-│  - External GMAT/OEM CSV Verifier  │  - CCSDS 508.0 CDM Export Engine       │
-├────────────────────────────────────┼────────────────────────────────────────┤
-│  [Module C: Cislunar Trajectories] │  [Module D: Deorbit Compliance]        │
-│  - Earth-Moon Synodic & ECI Frames │  - NRLMSISE-00 Atmospheric Density     │
-│  - Single-Shooting Diff Correction │  - US FCC 5-Yr & IS4OM Compliance Rules│
-│  - Invariant Manifolds (Wˢ / Wᵘ)   │  - 3D Deployable Drag Sail Sizing      │
-├────────────────────────────────────┼────────────────────────────────────────┤
-│  [Module E: Low-Thrust SCvx]       │  [Module F: Operations Digital Twin]   │
-│  - Successive Convexification SOCP │  - J2-Perturbed Keplerian State Engine │
-│  - Linearized Defect Minimization  │  - Topocentric Ground Station Geometry │
-│  - Busek BIT-3 & Aerojet Catalogs  │  - ISTRAC Bengaluru / DSN RF Data Link │
-├────────────────────────────────────┴────────────────────────────────────────┤
-│  [🚀 Grand Unified Flight Simulator: 5-Stage End-to-End Mission Journey]   │
-└─────────────────────────────────────────────────────────────────────────────┘
-```
+VYOMA uses a modular architecture that separates the user interface, computational methods, visualisation, and supporting reference implementations.
 
----
+VYOMA/
+│
+├── index.html
+│
+├── assets/
+│   ├── css/
+│   │
+│   └── js/
+│       ├── core/
+│       │   ├── orbital mechanics
+│       │   ├── transfers
+│       │   ├── optimal control
+│       │   ├── deorbit
+│       │   ├── frames and time
+│       │   ├── SGP4-related propagation
+│       │   └── GMAT bridge
+│       │
+│       ├── modules/
+│       │   ├── module_a.js
+│       │   ├── module_b.js
+│       │   ├── module_c.js
+│       │   ├── module_d.js
+│       │   ├── module_e.js
+│       │   ├── module_f.js
+│       │   └── module_g.js
+│       │
+│       └── visualizer/
+│
+├── data/
+│
+├── docs/
+│
+├── python_engine/
+│   └── astrodynamics_core.py
+│
+├── test/
+│   └── verify_math.js
+│
+├── package.json
+└── README.md
 
-## 🛰️ Core Capabilities & Competitive Highlights
+The tree above describes the main project organisation; individual files and subdirectories may evolve during development.
 
-| Module | Engine & Solvers | Research & Verification Focus |
-|---|---|---|
-| **Module A: Mission Design & Delta-V** | Two-Body + $J_2$, Vis-Viva, Universal Variable Lambert, Porkchop Grid | Interactive trajectory budgeting with external state vector residual diffing against NASA GMAT/OEM ephemeris benchmarks. |
-| **Module B: Uncertainty & Avoidance** | B-Plane Encounter Mapping, Covariance Projection, Chance-Constrained Optimization | Solves minimum-$\Delta \mathbf{v}$ along-track avoidance burns subject to collision probability thresholds ($P_c \le P_{\text{target}}$) with dynamic 4D encounter timeline and CCSDS 508.0 CDM export. |
-| **Module C: Cislunar Trajectories** | Circular Restricted Three-Body Problem, Jacobi Invariant $C_J$, Differential Correction | Models Earth-Moon CRTBP equilibria (L1–L5), periodic Halo orbits, and NRHO family geometry with dual Synodic/Inertial reference frames and invariant manifold tubes. |
-| **Module D: Deorbit Compliance** | Multi-Tier Exponential Density Model, Ballistic Coefficient Decay | Evaluates preliminary orbital lifetime against the **US FCC 5-Year Disposal Criterion (FCC 22-74)** and space sustainability guidelines with interactive 3D drag sail sizing. |
-| **Module E: Low-Thrust Optimizer** | Edelbaum Formulation & SCvx Sequential Convexification Framework | Investigates continuous low-thrust orbital transfers with trust-region updates, defect minimization, and hardware catalogs for Busek BIT-3, BHT-200, and Aerojet thrusters. |
-| **Module F: 3D Digital Twin** | Analytical Keplerian Propagation with $J_2$ Secular Precession & Earth Rotation | Real-time ground station pass geometry (Elevation, Azimuth, Slant Range) for ISTRAC (Bengaluru), Svalbard, and DSN with tracking 3D radar dishes and dynamic RF data links. |
-| **Grand Flight Simulator** | Multi-Phase End-to-End Mission Sequence | Full 5-phase flight journey demonstrating launch, collision avoidance, electric spiral, lunar capture, and drag sail reentry with live governing ODE tickers. |
+Technology Stack
 
----
+Technology| Role
+HTML5| Application structure
+CSS3| Interface and layout
+JavaScript| Browser-side computational logic
+Three.js| 3D visualisation
+Chart.js| Numerical plots and charts
+Python| Supporting astrodynamics reference engine
+NumPy| Numerical computation in the Python engine
+Node.js| JavaScript test execution
 
-## 📐 Mathematical Rigor
+The browser application currently loads some visualisation libraries from external CDNs. It should therefore not be described as a fully self-contained offline application.
 
-1. **Adaptive Dormand-Prince Integration (RK45)**:
-   $$\mathbf{x}_{k+1} = \mathbf{x}_k + h \sum_{i=1}^6 b_i \mathbf{k}_i, \quad \text{Error Estimate: } \tau = h \sum_{i=1}^7 (b_i - b_i^*) \mathbf{k}_i$$
+Installation and Usage
 
-2. **Successive Convexification (SCvx)**:
-   $$\min_{\mathbf{x}, \mathbf{u}, \mathbf{\nu}} \sum_{k=0}^{N-1} \left( \|\mathbf{u}_k\|^2 \Delta t + w_{\nu} \|\mathbf{\nu}_k\| \right) \quad \text{s.t. } \mathbf{x}_{k+1} = A_k \mathbf{x}_k + B_k \mathbf{u}_k + \mathbf{c}_k + \mathbf{\nu}_k, \quad \|\mathbf{x}_k - \bar{\mathbf{x}}_k\| \le \delta$$
+1. Clone the repository
 
-3. **Chance-Constrained Collision Avoidance ($P_c \le P_{\text{target}}$)**:
-   $$P_c(\Delta \mathbf{v}) = \frac{R_{\text{hard}}^2}{2 \sigma_x \sigma_y \sqrt{1 - \rho^2}} \exp\left(-\frac{1}{2(1-\rho^2)}\left[\frac{x_m^2}{\sigma_x^2} - \frac{2\rho x_m y_m}{\sigma_x \sigma_y} + \frac{y_m^2}{\sigma_y^2}\right]\right)$$
+git clone https://github.com/sathiyatskrj/Vyoma.git
+cd Vyoma
 
-4. **Circular Restricted Three-Body Problem (CRTBP)**:
-   $$\ddot{x} - 2\dot{y} = \frac{\partial \Omega}{\partial x}, \quad \ddot{y} + 2\dot{x} = \frac{\partial \Omega}{\partial y}, \quad \ddot{z} = \frac{\partial \Omega}{\partial z}, \quad \Omega(x,y,z) = \frac{1}{2}(x^2+y^2) + \frac{1-\mu}{r_1} + \frac{\mu}{r_2}$$
+2. Run the browser application
 
----
+Using Python:
 
-## 🚀 Quick Launch
+python -m http.server 8000
 
-### 1. Launch in Browser (Zero Install)
-Open `index.html` directly in Google Chrome, Microsoft Edge, Mozilla Firefox, or Safari.
+Open:
 
-### 2. Automated Test Suite
-```bash
+http://localhost:8000
+
+Alternatively, use the included npm start script:
+
+npm start
+
+The browser needs internet access to load externally hosted libraries used by the current frontend.
+
+3. Python reference engine
+
+The Python engine uses NumPy.
+
+python -m pip install numpy
+
+The Python components can be explored independently of the browser interface.
+
+4. Run JavaScript tests
+
+Install Node.js, then run:
+
 npm test
-# or
-node test/verify_math.js
-```
+
+These tests provide basic mathematical and regression checks. They do not constitute comprehensive verification, flight software qualification, or operational validation.
 
 ---
 
-## 📄 License
-This project is released under the [MIT License](LICENSE).
+Numerical Validation Strategy
+
+A key development objective is to compare VYOMA's numerical outputs against established astrodynamics software and published reference cases.
+
+The following projects are particularly relevant as independent references and potential future integrations.
+
+Project| Relevant application
+"NASA GMAT" (https://github.com/nasa/GMAT)| Mission design and orbital analysis
+"Orekit" (https://github.com/CS-SI/Orekit)| Flight dynamics and orbit propagation
+"TudatPy" (https://github.com/tudat-team/tudatpy)| Scientific astrodynamics and numerical propagation
+"NASA CARA Analysis Tools" (https://github.com/nasa/CARA_Analysis_Tools)| Conjunction assessment and collision probability
+"Basilisk" (https://github.com/AVSLab/basilisk)| Spacecraft dynamics and simulation
+"SpiceyPy" (https://github.com/AndrewAnnex/SpiceyPy)| NASA SPICE ephemeris and geometry access
+"CasADi" (https://github.com/casadi/casadi)| Numerical optimisation and automatic differentiation
+"Dymos" (https://github.com/OpenMDAO/dymos)| Optimal-control and trajectory optimisation
+"PyKEP" (https://github.com/esa/pykep)| Interplanetary trajectory optimisation
+"pymsis" (https://github.com/SWxTREC/pymsis)| Atmospheric density modelling
+
+These projects are validation references and possible future dependencies. Their listing does not imply that they are currently integrated into VYOMA.
+
+Development Roadmap
+
+Phase 1 — Numerical Reliability
+
+- Validate orbital coordinate transformations.
+- Compare propagator outputs against Orekit and GMAT.
+- Validate SGP4 against published Vallado reference vectors.
+- Establish consistent time systems and coordinate-frame conventions.
+- Introduce unit-aware interfaces and input validation.
+
+Phase 2 — Conjunction Assessment
+
+- Improve two-object relative-state propagation.
+- Validate covariance propagation.
+- Establish reference Pc cases using NASA CARA methods.
+- Implement independently verified encounter-plane probability calculations.
+- Validate mitigation manoeuvres using full pre- and post-burn propagation.
+- Improve conjunction data interoperability.
+
+Phase 3 — High-Fidelity Mission Analysis
+
+- Integrate precision planetary ephemerides.
+- Improve perturbation modelling.
+- Integrate an appropriate atmospheric model.
+- Validate orbital decay and re-entry calculations.
+- Improve Earth–Moon periodic-orbit correction and stability analysis.
+
+Phase 4 — Trajectory Optimisation
+
+- Implement genuine numerical optimal-control methods.
+- Introduce discretised trajectory constraints.
+- Develop a validated SCvx or alternative optimisation framework.
+- Compare low-thrust trajectories against independent numerical solutions.
+
+Phase 5 — Mission Operations
+
+- Improve external satellite-data ingestion.
+- Validate spacecraft propagation.
+- Add reproducible simulation scenarios.
+- Improve ground-station visibility calculations.
+- Separate simulated telemetry from externally sourced telemetry.
+- Establish continuous integration and automated regression testing.
+
+---
+
+Project Principles
+
+VYOMA is being developed around the following principles:
+
+1. Scientific transparency: Numerical methods and modelling assumptions should be documented.
+2. Reproducibility: Results should be reproducible using defined inputs and configurations.
+3. Interoperability: The platform should work towards established aerospace data formats and reference tools.
+4. Modularity: Individual computational systems should be independently testable and replaceable.
+5. Open development: The project should support inspection, experimentation, and community contributions.
+6. Validation before claims: Numerical accuracy should be demonstrated through independent reference comparisons rather than visual demonstrations alone.
+
+Contributing
+
+Contributions are welcome in areas including:
+
+- Orbital mechanics.
+- Numerical integration.
+- Spacecraft dynamics.
+- Conjunction assessment.
+- Cislunar trajectory analysis.
+- Interplanetary mission design.
+- Optimal control.
+- Scientific visualisation.
+- Numerical verification and testing.
+
+When submitting numerical changes, contributors should include the relevant assumptions, units, equations, test cases, and references.
+
+License
+
+This project is licensed under the MIT License, subject to the terms of the included "LICENSE" file and the licences of any third-party components.
+
+Third-party algorithms and adapted code must retain their required licence notices and attributions.
+
+Disclaimer
+
+VYOMA is an independent experimental software project.
+
+It is not an official product of NASA, ISRO, ESA, or any other governmental space agency or commercial aerospace organisation.
+
+The software is not certified for spacecraft flight operations, conjunction-risk decision-making, collision avoidance, launch operations, re-entry safety, or other safety-critical applications.
+
+All outputs must be independently validated before being used in any engineering decision.
+
+---
+
+<p align="center">
+  <strong>VYOMA — Exploring the mathematics and mechanics of space.</strong>
+</p>
